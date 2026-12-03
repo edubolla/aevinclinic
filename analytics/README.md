@@ -5,11 +5,14 @@ Painel privado em PHP, sem banco de dados, conectado à Google Analytics Data AP
 ## O que é medido
 
 - visualizações, usuários e sessões;
-- seleção de Campo Bom ou Portão na home;
-- acesso ao site completo de cada unidade;
+- abertura do lightbox de contato e unidade escolhida (Campo Bom ou Portão);
+- acesso ao site a partir da página de links;
 - cliques em WhatsApp, telefone, mapa e Instagram;
 - abertura das categorias e interesse nos procedimentos;
 - posição dos CTAs, origem/mídia, campanhas, UTMs e dispositivos.
+
+O rastreamento só envia dados no domínio `aevinclinic.com.br`. Em testes locais
+e na prévia da Vercel nada é registrado.
 
 `click_whatsapp` representa uma intenção de lead. O GA4 não confirma se a pessoa
 enviou a mensagem, foi atendida ou comprou.
@@ -71,7 +74,10 @@ compartilhada.
 
 Verifique se as extensões PHP `curl` e `openssl` estão habilitadas.
 
-1. Envie a pasta `analytics/` e o arquivo `/analytics.js`.
+1. Envie para `public_html`: `index.html`, `.htaccess`, `robots.txt`,
+   `sitemap.xml`, `llms.txt`, `analytics.js` e as pastas `assets/`, `links/`,
+   `imagens/` e `analytics/`. O site não precisa de Node, build ou banco de dados.
+   Não envie a pasta `.git`.
 2. Renomeie `analytics/config.example.php` para
    `analytics/config.local.php`.
 3. Informe o Property ID numérico.
@@ -103,21 +109,23 @@ credenciais e código interno.
 
 ## 5. Testar o rastreamento
 
-Use **GA4 > Relatórios > Tempo real** ou **Administrador > DebugView** e execute:
+No domínio oficial, use **GA4 > Relatórios > Tempo real** ou **Administrador >
+DebugView** e execute:
 
-1. Abra a home e selecione Campo Bom.
-2. Clique em **Site completo**.
-3. Abra uma categoria de tratamento.
-4. Clique em **Agendar** em um procedimento.
-5. Repita pela unidade Portão.
+1. Abra `/links/` e clique em **Conheça nosso site**.
+2. Abra uma categoria de tratamento.
+3. Clique em **Agendar** em um procedimento.
+4. No lightbox, escolha Campo Bom.
+5. Repita escolhendo Portão.
 
 Eventos esperados:
 
 ```text
-select_city
 click_full_site
 view_treatments
 open_treatment_category
+open_contact
+select_city          (unidade escolhida no lightbox)
 select_treatment
 click_whatsapp
 click_phone
@@ -133,9 +141,11 @@ Debugger. Não altere o código de produção para manter `debug_mode` ligado.
 Padronize links de campanhas:
 
 ```text
-https://aevinclinic.com.br/lp/campobom/?utm_source=google&utm_medium=cpc&utm_campaign=campo_bom_rejuvenescimento
-https://aevinclinic.com.br/lp/portao/?utm_source=google&utm_medium=cpc&utm_campaign=portao_rejuvenescimento
+https://aevinclinic.com.br/?utm_source=google&utm_medium=cpc&utm_campaign=campo_bom_rejuvenescimento
+https://aevinclinic.com.br/?utm_source=google&utm_medium=cpc&utm_campaign=portao_rejuvenescimento
 ```
+
+Os links antigos `/lp/...` redirecionam para `/` e mantêm as UTMs.
 
 Exemplos de `utm_source`: `google`, `instagram`, `facebook`, `whatsapp`.
 

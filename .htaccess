@@ -1,5 +1,10 @@
-# Aevin Clinic — Hostinger / Apache
+# Aevin Clinic — Hostinger (hospedagem compartilhada, Apache/LiteSpeed)
+Options -Indexes
+DirectoryIndex index.html index.php
 RewriteEngine On
+
+# Nunca servir arquivos ocultos (.git, .env, .vercelignore...)
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
 # HTTPS
 RewriteCond %{HTTPS} off
@@ -9,8 +14,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.aevinclinic\.com\.br [NC]
 RewriteRule ^ https://aevinclinic.com.br%{REQUEST_URI} [L,R=301]
 
-# LP genérica → Campo Bom (compatível com links antigos de anúncios)
-RewriteRule ^lp/?$ /lp/campobom/ [R=301,L]
+# Páginas antigas (uma por unidade) → site único. UTMs são preservadas.
+RewriteRule ^lp(/.*)?$ / [R=301,L]
+RewriteRule ^(campobom|portao)(/.*)?$ /links/ [R=301,L]
 
 # Páginas sem barra final → com barra (pastas)
 RewriteCond %{REQUEST_FILENAME} -d

@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  // Só mede no domínio oficial: testes locais e a prévia na Vercel não sujam o GA4.
+  if (!/^(www\.)?aevinclinic\.com\.br$/i.test(window.location.hostname)) return;
+
   var measurementId = "G-3YWJG0LV81";
   var body = document.body;
   var pageType = body.dataset.pageType || "unknown";
@@ -86,7 +89,7 @@
     if (link.closest(".final-cta")) return "final_cta";
     if (link.closest(".hero")) return "hero";
     if (link.closest(".social-row")) return "quick_icon";
-    if (link.closest(".footer-links")) return "footer";
+    if (link.closest(".site-footer, .footer")) return "footer";
     if (link.closest(".links")) return "main_links";
     if (link.closest(".unit")) return "unit_card";
     return "content";
@@ -104,22 +107,42 @@
     };
   }
 
+  // Origem do último botão de contato: acompanha a escolha feita no lightbox.
+  var contactOrigin = null;
+
+  function unitOf(element) {
+    var scope = element.closest("[data-unit]");
+    return (scope && scope.dataset.unit) || unit;
+  }
+
   function classifyLink(link) {
     var href = link.getAttribute("href") || "";
     var absoluteHref = link.href || href;
     var label = normalizeText(link.getAttribute("aria-label") || link.textContent);
     var parameters = {
+      unit: unitOf(link),
       link_url: absoluteHref,
       link_text: label,
       cta_position: ctaPosition(link),
     };
 
     if (/wa\.me\//i.test(absoluteHref)) {
-      var treatment = treatmentContext(link);
-      Object.assign(parameters, treatment);
+      var fromDialog = Boolean(link.closest("#contato-dialog"));
+      Object.assign(
+        parameters,
+        fromDialog && contactOrigin ? contactOrigin : treatmentContext(link)
+      );
+
+      if (fromDialog) {
+        sendEvent(
+          "select_city",
+          Object.assign({ selected_unit: parameters.unit }, parameters)
+        );
+      }
+
       sendEvent("click_whatsapp", parameters);
 
-      if (treatment.treatment) {
+      if (parameters.treatment) {
         sendEvent("select_treatment", parameters);
       }
       return;
@@ -140,26 +163,23 @@
       return;
     }
 
-    if (pageType === "home" && /^\/?(campobom|portao)\/?$/i.test(href)) {
-      sendEvent(
-        "select_city",
-        Object.assign(parameters, {
-          selected_unit: href.toLowerCase().indexOf("portao") >= 0 ? "portao" : "campo_bom",
-        })
-      );
-      return;
-    }
-
-    if (/\/lp\/(campobom|portao)\/?$/i.test(href)) {
+    if (pageType === "hub" && href === "/") {
       sendEvent("click_full_site", parameters);
-      return;
     }
-
   }
 
   captureAttribution();
 
   document.addEventListener("click", function (event) {
+    var contact = event.target.closest("[data-contact]");
+    if (contact) {
+      contactOrigin = Object.assign(
+        { cta_position: ctaPosition(contact) },
+        treatmentContext(contact)
+      );
+      sendEvent("open_contact", contactOrigin);
+    }
+
     var link = event.target.closest("a");
     if (link) classifyLink(link);
 

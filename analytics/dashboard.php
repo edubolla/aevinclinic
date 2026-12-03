@@ -196,30 +196,15 @@ foreach (ga_rows($eventReport) as $row) {
     $events[$row['eventName']] = (float) $row['eventCount'];
 }
 
-$pageViews = [
-    'home' => 0,
-    'campo_bom' => 0,
-    'portao' => 0,
-    'hub' => 0,
-    'landing' => 0,
-];
+$pageViews = ['site' => 0, 'links' => 0];
 foreach (ga_rows($pageReport) as $row) {
     $path = $row['pagePath'];
     $count = (float) $row['screenPageViews'];
     if ($path === '/' || $path === '') {
-        $pageViews['home'] += $count;
+        $pageViews['site'] += $count;
     }
-    if (str_contains($path, '/campobom/')) {
-        $pageViews['campo_bom'] += $count;
-    }
-    if (str_contains($path, '/portao/')) {
-        $pageViews['portao'] += $count;
-    }
-    if ($path === '/campobom/' || $path === '/portao/') {
-        $pageViews['hub'] += $count;
-    }
-    if (str_starts_with($path, '/lp/campobom/') || str_starts_with($path, '/lp/portao/')) {
-        $pageViews['landing'] += $count;
+    if ($path === '/links/') {
+        $pageViews['links'] += $count;
     }
 }
 
@@ -232,13 +217,13 @@ foreach (ga_rows($unitLeadReport) as $row) {
 }
 
 $funnel = [
-    ['Home visualizada', $pageViews['home']],
-    ['Cidade selecionada', $events['select_city'] ?? 0],
-    ['Hub da unidade visualizado', $pageViews['hub']],
-    ['Site completo acessado', $events['click_full_site'] ?? 0],
-    ['LP da unidade visualizada', $pageViews['landing']],
-    ['WhatsApp clicado', $leads],
+    ['Página de links visualizada', $pageViews['links']],
+    ['Site visualizado', $pageViews['site']],
+    ['Botão de contato clicado', $events['open_contact'] ?? 0],
+    ['Unidade escolhida no lightbox', $events['select_city'] ?? 0],
+    ['WhatsApp clicado (todos os botões)', $leads],
 ];
+$unitLeadTotal = array_sum($unitLeads);
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -348,25 +333,21 @@ $funnel = [
           <p class="muted">Intenção de lead = clique que abre o WhatsApp</p>
         </div>
         <div class="unit-grid">
-          <?php foreach ([
-              'campo_bom' => ['Campo Bom', $pageViews['campo_bom']],
-              'portao' => ['Portão', $pageViews['portao']],
-          ] as $key => [$label, $unitViews]): ?>
-            <?php $rate = $unitViews > 0 ? ($unitLeads[$key] / $unitViews) * 100 : 0; ?>
+          <?php foreach (['campo_bom' => 'Campo Bom', 'portao' => 'Portão'] as $key => $label): ?>
+            <?php $share = $unitLeadTotal > 0 ? ($unitLeads[$key] / $unitLeadTotal) * 100 : 0; ?>
             <article class="unit-card">
               <h3><?= e($label) ?></h3>
               <dl>
-                <div><dt>Visualizações</dt><dd><?= number_value($unitViews) ?></dd></div>
                 <div><dt>WhatsApp</dt><dd><?= number_value($unitLeads[$key]) ?></dd></div>
                 <div>
                   <dt class="label-with-help">
-                    Taxa de conversão
+                    Participação
                     <details class="help-popover help-popover--right">
-                      <summary aria-label="Como esta taxa é calculada?">?</summary>
-                      <p>Percentual de visualizações que geraram um clique no WhatsApp. Neste painel, conversão significa intenção de contato, não venda confirmada.</p>
+                      <summary aria-label="Como esta participação é calculada?">?</summary>
+                      <p>Parte dos cliques no WhatsApp que foi para esta unidade. É intenção de contato, não venda confirmada.</p>
                     </details>
                   </dt>
-                  <dd><?= percent_value($rate) ?></dd>
+                  <dd><?= percent_value($share) ?></dd>
                 </div>
               </dl>
             </article>

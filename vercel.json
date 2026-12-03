@@ -1,10 +1,18 @@
 {
   "trailingSlash": true,
   "redirects": [
+    { "source": "/lp", "destination": "/", "permanent": true },
+    { "source": "/lp/(.*)", "destination": "/", "permanent": true },
+    { "source": "/campobom", "destination": "/links/", "permanent": true },
+    { "source": "/campobom/(.*)", "destination": "/links/", "permanent": true },
+    { "source": "/portao", "destination": "/links/", "permanent": true },
+    { "source": "/portao/(.*)", "destination": "/links/", "permanent": true }
+  ],
+  "headers": [
     {
-      "source": "/lp",
-      "destination": "/lp/campobom/",
-      "permanent": true
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
 }

@@ -214,3 +214,68 @@ h1 {
     color: var(--espresso);
   }
 }
+
+/* ---------- Unidade "em breve" ---------- */
+.btn.is-soon,
+.btn.is-soon:hover {
+  background: transparent;
+  border: 1px dashed rgba(74, 58, 49, 0.35);
+  color: rgba(74, 58, 49, 0.6);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Página de links unificada ---------- */
+.btn.btn--primary {
+  background: var(--espresso);
+  color: var(--off-white);
+}
+
+button.btn.is-soon {
+  font-family: inherit;
+}
+
+.btn small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.72;
+}
+
+.links-group-label {
+  margin: 0.9rem 0 -0.15rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(74, 58, 49, 0.6);
+}
+
+.footer-content .footer-units-links {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: center;
+}
+
+.footer-content .footer-units-links p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.footer-content .footer-units-links strong {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(74, 58, 49, 0.6);
+}
+
+.footer-content .footer-units-links a {
+  color: inherit;
+  text-decoration: none;
+}

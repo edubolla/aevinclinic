@@ -483,22 +483,6 @@ a {
   background: var(--white);
 }
 
-.unit--featured {
-  border-color: rgba(185, 152, 109, 0.55);
-  background: var(--off-white);
-  box-shadow: 0 10px 26px rgba(74, 58, 49, 0.07);
-}
-
-.unit--featured h3::after {
-  content: " · sua unidade";
-  font-family: "Manrope", "Segoe UI", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bronze);
-}
-
 .unit h3 {
   margin: 0 0 0.55rem;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -692,5 +676,301 @@ a {
 
   .brand-mark {
     letter-spacing: 0.22em;
+  }
+}
+
+/* ---------- Botões que antes eram links ---------- */
+button.btn,
+button.header-cta,
+button.treatment-link,
+button.wa-float {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button.treatment-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+button.wa-float {
+  border: 0;
+  padding: 0;
+}
+
+button.btn:focus-visible,
+button.header-cta:focus-visible,
+button.treatment-link:focus-visible,
+button.wa-float:focus-visible,
+.unit-option:focus-visible,
+.dialog-close:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+/* ---------- Lightbox ---------- */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.contact-dialog {
+  width: min(100% - 2rem, 26rem);
+  max-height: calc(100svh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--off-white);
+  color: var(--espresso);
+  box-shadow: 0 30px 80px rgba(45, 34, 28, 0.45);
+  overflow: auto;
+}
+
+.contact-dialog[open] {
+  animation: fadeUp 0.28s ease both;
+}
+
+.contact-dialog::backdrop {
+  background: rgba(45, 34, 28, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-body {
+  position: relative;
+  padding: 1.7rem 1.4rem 1.5rem;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(74, 58, 49, 0.7);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  background: rgba(74, 58, 49, 0.08);
+}
+
+.dialog-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.dialog-title {
+  margin: 0 2rem 0.35rem 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.dialog-subject {
+  margin: 0 0 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: rgba(74, 58, 49, 0.78);
+}
+
+.dialog-lead {
+  margin: 0 0 1.2rem;
+  font-size: 0.92rem;
+  color: rgba(74, 58, 49, 0.78);
+}
+
+.unit-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.unit-option {
+  display: block;
+  padding: 1rem 1.05rem;
+  border: 1.5px solid rgba(74, 58, 49, 0.2);
+  border-radius: 16px;
+  background: var(--white);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.unit-option:hover {
+  border-color: var(--bronze);
+  box-shadow: 0 8px 22px rgba(74, 58, 49, 0.08);
+}
+
+.unit-option:active {
+  transform: scale(0.99);
+}
+
+.unit-option-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.unit-option-go {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  white-space: nowrap;
+}
+
+.unit-option-address {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: rgba(74, 58, 49, 0.78);
+}
+
+/* ---------- Unidade "em breve" (máscara, sem função) ---------- */
+.unit-option.is-soon {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(74, 58, 49, 0.28);
+  color: rgba(74, 58, 49, 0.62);
+  cursor: not-allowed;
+}
+
+.unit-option.is-soon:hover {
+  border-color: rgba(74, 58, 49, 0.28);
+  box-shadow: none;
+}
+
+.unit-option.is-soon:active {
+  transform: none;
+}
+
+.unit-option-badge,
+.unit-badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgba(185, 152, 109, 0.6);
+  border-radius: 999px;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.unit--soon {
+  border-style: dashed;
+  border-color: rgba(74, 58, 49, 0.28);
+  background: transparent;
+}
+
+.unit--soon p {
+  color: rgba(74, 58, 49, 0.66);
+}
+
+.unit--soon .btn,
+.btn.is-soon {
+  background: transparent;
+  border: 1px dashed rgba(74, 58, 49, 0.35);
+  color: rgba(74, 58, 49, 0.6);
+  cursor: not-allowed;
+}
+
+.unit--soon .btn:hover,
+.btn.is-soon:hover {
+  transform: none;
+  background: transparent;
+  border-color: rgba(74, 58, 49, 0.35);
+}
+
+.footer-unit--soon,
+.footer-unit--soon strong {
+  opacity: 0.78;
+}
+
+/* ---------- LP: unidades lado a lado ---------- */
+#unidades .hours {
+  max-width: 40rem;
+}
+
+@media (min-width: 900px) {
+  #unidades .units-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.unit a.btn,
+.unit button.btn {
+  margin-top: 0.6rem;
+  border-bottom: 1px solid var(--champagne);
+  font-size: 0.85rem;
+}
+
+.unit .unit-phone {
+  display: block;
+  margin-top: 0.1rem;
+}
+
+/* ---------- LP: rodapé com as duas unidades ---------- */
+.footer-units {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.3rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid rgba(248, 245, 241, 0.14);
+}
+
+.footer-unit {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer-unit strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--off-white);
+}
+
+.footer-unit a {
+  color: rgba(248, 245, 241, 0.8);
+}
+
+@media (min-width: 768px) {
+  .footer-units {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .unit-option-name {
+    font-size: 1.6rem;
   }
 }
