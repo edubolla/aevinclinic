@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clinicadermoslim.vercel.app/sitemap.xml
+Sitemap: https://aevinclinic.com.br/sitemap.xml

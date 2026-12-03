@@ -1,0 +1,18 @@
+# Aevin Clinic — Hostinger / Apache
+RewriteEngine On
+
+# HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# www → domínio principal (ajuste se preferir www como canônico)
+RewriteCond %{HTTP_HOST} ^www\.aevinclinic\.com\.br [NC]
+RewriteRule ^ https://aevinclinic.com.br%{REQUEST_URI} [L,R=301]
+
+# LP genérica → Campo Bom (compatível com links antigos de anúncios)
+RewriteRule ^lp/?$ /lp/campobom/ [R=301,L]
+
+# Páginas sem barra final → com barra (pastas)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.+[^/])$ /$1/ [R=301,L]

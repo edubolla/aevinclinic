@@ -1,1 +1,14 @@
 .DS_Store
+analytics/config.local.php
+analytics/service-account.json
+
+# Material interno: não faz parte do site publicado
+/apresentacao-aevin.html
+/pesquisa-palavras-chave/
+/redes-sociais/
+/simulado/
+/imagens/Logotipo/logotipo aevin clinica de estetica avancada em portao.jpg
+
+# Ambiente local
+.env*
+.vercel
